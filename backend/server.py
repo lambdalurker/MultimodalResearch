@@ -12,14 +12,20 @@ app = FastAPI(title="Multimodal Research API")
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
+origins = [
+    "https://multimodal-research.vercel.app",
+    "https://multimodal-research-git-main-ishans-projects-58336128.vercel.app",
+    "http://localhost:5173",
+]
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://multimodal-research.vercel.app"], 
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 class ResearchRequest(BaseModel):
     topic: str
 
