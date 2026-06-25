@@ -46,7 +46,7 @@ export const ResearchConsole: React.FC = () => {
     setResult(null);
 
     try {
-      const response = await fetch('http://localhost:8000/api/research', {
+      const response = await fetch('https://multimodalresearch-api.onrender.com/api/research', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
