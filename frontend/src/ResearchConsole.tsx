@@ -28,7 +28,7 @@ export const ResearchConsole: React.FC = () => {
   const [loadingIndex, setLoadingIndex] = useState(0);
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval>;
     if (isSearching) {
       setLoadingIndex(0);
       interval = setInterval(() => {
