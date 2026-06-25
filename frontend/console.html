@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ResearchAI Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#424754",
+                      "on-tertiary-fixed": "#311400",
+                      "on-secondary-container": "#656464",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "inverse-primary": "#adc6ff",
+                      "on-surface": "#1a1c1c",
+                      "on-tertiary-fixed-variant": "#723600",
+                      "secondary-fixed": "#e5e2e1",
+                      "surface-tint": "#005ac2",
+                      "surface-container": "#eeeeee",
+                      "tertiary": "#924700",
+                      "surface": "#f9f9f9",
+                      "surface-dim": "#dadada",
+                      "surface-container-highest": "#e2e2e2",
+                      "tertiary-fixed": "#ffdcc6",
+                      "inverse-on-surface": "#f0f1f1",
+                      "on-primary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "background": "#f9f9f9",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#001a42",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#adc6ff",
+                      "outline": "#727785",
+                      "on-tertiary": "#ffffff",
+                      "surface-bright": "#f9f9f9",
+                      "primary": "#0058be",
+                      "tertiary-container": "#b75b00",
+                      "on-secondary-fixed-variant": "#474646",
+                      "surface-container-low": "#f3f3f3",
+                      "on-primary-fixed-variant": "#004395",
+                      "on-primary-container": "#fefcff",
+                      "inverse-surface": "#2f3131",
+                      "tertiary-fixed-dim": "#ffb786",
+                      "error": "#ba1a1a",
+                      "secondary-container": "#e5e2e1",
+                      "secondary": "#5f5e5e",
+                      "on-tertiary-container": "#fffbff",
+                      "surface-container-high": "#e8e8e8",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#e2e2e2",
+                      "primary-container": "#2170e4",
+                      "primary-fixed": "#d8e2ff",
+                      "on-background": "#1a1c1c",
+                      "outline-variant": "#c2c6d6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "gutter": "16px",
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "mono-sm": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "mono-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        .agent-pulse {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .4; }
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e2e2; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c2c6d6; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden lg:flex flex-col h-full w-72 bg-surface-container-low border-r border-outline-variant p-4 gap-2">
+<div class="px-4 py-6">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">ResearchAI</span>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1">AI Research Agent</p>
+</div>
+<button class="flex items-center justify-center gap-2 bg-primary text-on-primary px-4 py-3 rounded-lg font-label-md hover:bg-primary-container transition-all active:scale-95 mb-6">
+<span class="material-symbols-outlined">add</span>
+                New Research
+            </button>
+<nav class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<a class="text-primary font-semibold bg-surface-bright rounded-lg flex items-center gap-3 px-4 py-2 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dynamic_feed">dynamic_feed</span>
+                    Research Feed
+                </a>
+<a class="text-on-surface-variant flex items-center gap-3 px-4 py-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                    Agent Logs
+                </a>
+<a class="text-on-surface-variant flex items-center gap-3 px-4 py-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+                    Saved Sources
+                </a>
+<a class="text-on-surface-variant flex items-center gap-3 px-4 py-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                    Library
+                </a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant flex flex-col gap-1">
+<a class="text-on-surface-variant flex items-center gap-3 px-4 py-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                    Settings
+                </a>
+<a class="text-on-surface-variant flex items-center gap-3 px-4 py-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                    Help
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden relative">
+<!-- TopNavBar (Shared Component) -->
+<header class="flex justify-between items-center w-full px-6 py-3 border-b border-outline-variant bg-surface sticky top-0 z-10">
+<div class="flex items-center gap-4">
+<button class="lg:hidden text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center gap-2 text-label-md text-on-surface-variant">
+<span>Workspace</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-semibold">Active Research</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-4 text-label-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Documentation</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">GitHub</a>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-1 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Workspace Scrollable Content -->
+<div class="flex-1 overflow-y-auto bg-surface flex flex-col items-center">
+<div class="w-full max-w-3xl px-6 py-12 flex flex-col gap-12">
+<!-- INITIAL STATE (Hidden after run) -->
+<section class="flex flex-col gap-8 w-full animate-in fade-in duration-700" id="initial-state">
+<div class="text-center flex flex-col gap-4">
+<h1 class="text-display-lg font-display-lg text-on-surface">What are you researching?</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-lg mx-auto">
+                                Deploy a team of autonomous agents to synthesize complex data, academic papers, and market trends.
+                            </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm focus-within:border-primary transition-all">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-body-lg font-body-lg min-h-[120px] resize-none" placeholder="E.g., Analyze the impact of Llama 3 on open-source LLM adoption in enterprise..."></textarea>
+<div class="flex justify-between items-center mt-4">
+<div class="flex gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant text-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">attach_file</span>
+                                        Add Sources
+                                    </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant text-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">public</span>
+                                        Web Access
+                                    </button>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md font-bold hover:opacity-90 active:scale-95 transition-all" onclick="startResearch()">
+                                    Run Research
+                                </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="p-4 rounded-lg border border-outline-variant hover:border-primary transition-colors cursor-pointer bg-surface-container-lowest">
+<p class="text-label-md font-bold text-on-surface mb-1">Market Analysis</p>
+<p class="text-body-md text-on-surface-variant">Global semiconductor supply chain trends 2024.</p>
+</div>
+<div class="p-4 rounded-lg border border-outline-variant hover:border-primary transition-colors cursor-pointer bg-surface-container-lowest">
+<p class="text-label-md font-bold text-on-surface mb-1">Literature Review</p>
+<p class="text-body-md text-on-surface-variant">Recent advances in CRISPR for oncology.</p>
+</div>
+<div class="p-4 rounded-lg border border-outline-variant hover:border-primary transition-colors cursor-pointer bg-surface-container-lowest">
+<p class="text-label-md font-bold text-on-surface mb-1">Competitor Audit</p>
+<p class="text-body-md text-on-surface-variant">Feature gap analysis between Linear and Jira.</p>
+</div>
+</div>
+</section>
+<!-- ACTIVE STATE (Visible after run) -->
+<section class="hidden flex flex-col gap-8 w-full animate-in slide-in-from-bottom-4 duration-700" id="active-state">
+<!-- User Query Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6">
+<div class="flex items-start gap-4">
+<div class="bg-secondary-container p-2 rounded-lg">
+<span class="material-symbols-outlined text-on-secondary-container">person</span>
+</div>
+<div class="flex-1">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Analyze the impact of Llama 3 on open-source LLM adoption in enterprise</h2>
+<p class="text-label-md text-on-surface-variant mt-1">Research initiated 2 minutes ago • Depth: Professional</p>
+</div>
+</div>
+</div>
+<!-- Agent Timeline -->
+<div class="flex flex-col gap-4 relative">
+<div class="absolute left-[21px] top-4 bottom-4 w-px bg-outline-variant"></div>
+<!-- Planning Agent -->
+<div class="flex gap-6 relative z-0">
+<div class="w-11 h-11 rounded-full bg-surface border-4 border-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant p-4 rounded-lg">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-md font-bold text-on-surface">Planning Agent</span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-mono-sm">Completed</span>
+</div>
+<p class="text-body-md text-on-surface-variant italic">"Creating research strategy: Decomposing query into 4 sub-tasks including market share analysis and model performance benchmarking."</p>
+</div>
+</div>
+<!-- Search Agent -->
+<div class="flex gap-6 relative z-0">
+<div class="w-11 h-11 rounded-full bg-surface border-4 border-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant p-4 rounded-lg">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-md font-bold text-on-surface">Search Agent</span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-mono-sm">Completed</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-2">
+<span class="text-[11px] px-2 py-0.5 bg-surface-container rounded border border-outline-variant">Searching ArXiv...</span>
+<span class="text-[11px] px-2 py-0.5 bg-surface-container rounded border border-outline-variant">Browsing Meta AI Blog...</span>
+<span class="text-[11px] px-2 py-0.5 bg-surface-container rounded border border-outline-variant">Querying Venture Capital reports...</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Collected 24 relevant sources across academic and industry publications.</p>
+</div>
+</div>
+<!-- Analysis Agent -->
+<div class="flex gap-6 relative z-0">
+<div class="w-11 h-11 rounded-full bg-surface border-4 border-surface-container flex items-center justify-center">
+<div class="w-2.5 h-2.5 bg-primary rounded-full agent-pulse"></div>
+</div>
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant p-4 rounded-lg ring-1 ring-primary/20">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-md font-bold text-on-surface">Analysis Agent</span>
+<span class="text-[10px] uppercase tracking-wider text-primary font-mono-sm font-bold">Processing</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-3">Synthesizing findings: Mapping Llama 3 architectural improvements to enterprise hardware constraints.</p>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 65%;"></div>
+</div>
+</div>
+</div>
+<!-- Writer Agent -->
+<div class="flex gap-6 relative z-0 opacity-50">
+<div class="w-11 h-11 rounded-full bg-surface border-4 border-surface-container flex items-center justify-center">
+<div class="w-2.5 h-2.5 bg-on-surface-variant rounded-full"></div>
+</div>
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant p-4 rounded-lg">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-md font-bold text-on-surface-variant">Writer Agent</span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-mono-sm">Queued</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Drafting final research memorandum...</p>
+</div>
+</div>
+</div>
+<!-- Final Answer Template (Will appear when complete) -->
+<div class="hidden flex flex-col gap-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-8 shadow-sm" id="final-answer">
+<div class="border-b border-outline-variant pb-6 mb-2">
+<h2 class="text-display-lg font-display-lg text-on-surface">The Llama 3 Paradigm Shift in Enterprise AI</h2>
+<p class="text-body-lg text-on-surface-variant mt-2">Executive Research Memorandum</p>
+</div>
+<div class="flex flex-col gap-6">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">subject</span>
+                                        Summary
+                                    </h3>
+<p class="text-body-lg text-on-surface-variant leading-relaxed">
+                                        Llama 3 has significantly lowered the barrier for enterprise entry into private, fine-tuned large language models. Our analysis shows a 40% increase in proprietary model deployments utilizing Llama 3 foundations since release, primarily driven by performance-per-watt efficiency and the robust ecosystem of developer tools.
+                                    </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant">
+<h4 class="text-label-md font-bold text-on-surface mb-2">Cost-Benefit Analysis</h4>
+<ul class="text-body-md text-on-surface-variant list-disc ml-4 space-y-1">
+<li>35% reduction in API overhead</li>
+<li>Increased privacy for PII data</li>
+<li>Hardware optimization for H100s</li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant">
+<h4 class="text-label-md font-bold text-on-surface mb-2">Ecosystem Growth</h4>
+<ul class="text-body-md text-on-surface-variant list-disc ml-4 space-y-1">
+<li>HuggingFace downloads +120%</li>
+<li>LangChain integration maturity</li>
+<li>vLLM support out-of-the-box</li>
+</ul>
+</div>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-3">Key Findings</h3>
+<div class="space-y-4">
+<div class="flex gap-4">
+<span class="text-headline-sm font-headline-sm text-primary/30">01</span>
+<p class="text-body-md text-on-surface-variant pt-1"><strong class="text-on-surface">Performance Parity:</strong> Llama 3 70B shows competitive results against GPT-4 in specific domain tasks, particularly in coding and RAG-heavy workflows.</p>
+</div>
+<div class="flex gap-4">
+<span class="text-headline-sm font-headline-sm text-primary/30">02</span>
+<p class="text-body-md text-on-surface-variant pt-1"><strong class="text-on-surface">Quantization Resilience:</strong> The model maintains high accuracy even at 4-bit quantization, allowing deployment on mid-range consumer-grade enterprise workstations.</p>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant">
+<h3 class="text-label-md font-bold text-on-surface mb-4">Cited Sources &amp; References</h3>
+<div class="grid grid-cols-1 gap-3">
+<a class="group flex items-center justify-between p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low transition-colors" href="#">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">description</span>
+</div>
+<div>
+<p class="text-body-md font-medium text-on-surface group-hover:text-primary">Llama 3: Open Foundation and Fine-Tuned Chat Models</p>
+<p class="text-label-md text-on-surface-variant">Meta AI Research • 2024</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">open_in_new</span>
+</a>
+<a class="group flex items-center justify-between p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low transition-colors" href="#">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">public</span>
+</div>
+<div>
+<p class="text-body-md font-medium text-on-surface group-hover:text-primary">Enterprise LLM Adoption Index Q2 2024</p>
+<p class="text-label-md text-on-surface-variant">VentureIntelligence Reports</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Right Panel: Research Process -->
+<aside class="hidden xl:flex flex-col h-full w-80 bg-surface border-l border-outline-variant p-6 gap-6 overflow-y-auto">
+<div class="flex items-center justify-between">
+<h2 class="text-label-md font-bold text-on-surface uppercase tracking-wider">Research Process</h2>
+<span class="text-[10px] px-2 py-0.5 bg-primary-fixed text-on-primary-fixed rounded-full font-bold">LIVE</span>
+</div>
+<div class="flex flex-col gap-4">
+<p class="text-label-md text-on-surface-variant">Active Agents (4)</p>
+<!-- Agent Status List -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">strategy</span>
+<span class="text-body-md font-medium">Planning</span>
+</div>
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<span class="text-body-md font-medium">Search</span>
+</div>
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-primary ring-1 ring-primary/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<span class="text-body-md font-medium text-primary">Analysis</span>
+</div>
+<div class="w-1.5 h-1.5 bg-primary rounded-full agent-pulse"></div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-outline-variant opacity-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">edit_note</span>
+<span class="text-body-md font-medium">Writer</span>
+</div>
+<span class="text-[10px] font-mono-sm">WAITING</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 mt-4">
+<h3 class="text-label-md font-bold text-on-surface uppercase tracking-wider">Workspace Stats</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 rounded-lg bg-surface-container-high">
+<p class="text-display-lg font-display-lg text-on-surface">24</p>
+<p class="text-label-md text-on-surface-variant">Sources</p>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-high">
+<p class="text-display-lg font-display-lg text-on-surface">1.2k</p>
+<p class="text-label-md text-on-surface-variant">Tokens</p>
+</div>
+</div>
+</div>
+<div class="mt-auto">
+<div class="p-4 rounded-xl bg-primary text-on-primary flex flex-col gap-2">
+<p class="text-label-md font-bold">ResearchAI Pro</p>
+<p class="text-body-md opacity-90">Deep search across 500M+ academic papers.</p>
+<button class="mt-2 bg-on-primary text-primary w-full py-2 rounded-lg font-label-md font-bold hover:bg-primary-fixed transition-colors">
+                        Upgrade Now
+                    </button>
+</div>
+</div>
+</aside>
+</div>
+<script>
+        function startResearch() {
+            const initial = document.getElementById('initial-state');
+            const active = document.getElementById('active-state');
+            
+            initial.classList.add('hidden');
+            active.classList.remove('hidden');
+
+            // Simulate the progression to final answer after 3 seconds
+            setTimeout(() => {
+                const finalAnswer = document.getElementById('final-answer');
+                finalAnswer.classList.remove('hidden');
+                finalAnswer.classList.add('animate-in', 'fade-in', 'duration-1000');
+            }, 4000);
+        }
+
+        // Handle text area auto-resize
+        const tx = document.getElementsByTagName("textarea");
+        for (let i = 0; i < tx.length; i++) {
+          tx[i].setAttribute("style", "height:" + (tx[i].scrollHeight) + "px;overflow-y:hidden;");
+          tx[i].addEventListener("input", OnInput, false);
+        }
+
+        function OnInput() {
+          this.style.height = 0;
+          this.style.height = (this.scrollHeight) + "px";
+        }
+    </script>
+</body></html>
